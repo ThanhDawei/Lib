@@ -8,7 +8,7 @@ interface IManageable {
     String toFileString();
 }
 
-/* ========== ITEM & subclasses (giữ theo file gốc) ========== */
+/* ========== ITEM & subclasses ========== */
 abstract class Item implements IManageable {
     private String itemId;
     private String title;
@@ -402,7 +402,7 @@ class Invoice implements IManageable {
     }
 }
 
-/* ========== LIBRARY (quản lý danh sách items, giống file gốc) ========== */
+/* ========== LIBRARY  ========== */
 class Library {
     private static ArrayList<Item> items = new ArrayList<>();
 
