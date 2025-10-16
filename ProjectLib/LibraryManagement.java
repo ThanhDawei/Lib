@@ -2,16 +2,6 @@ import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-/*
-  LibraryManagement.java
-  - Giữ chức năng gốc quản lý tài liệu (theo file bạn gửi)
-  - Thêm User (chi tiết), Member (kế thừa User)
-  - Thêm Librarian login (màn hình mở đầu)
-  - Thêm Invoice (hóa đơn)
-  - Thêm clearScreen() và delay(1500ms)
-  - Thêm menu quản lý Member & Invoice
-*/
-
 /* ========== INTERFACE ========== */
 interface IManageable {
     void displayInfo();
@@ -228,7 +218,7 @@ class EBook extends Item {
 }
 
 /* ========== USER, MEMBER, LIBRARIAN ========== */
-class User {
+class User implements IManageable {
     private String userId;
     private String name;
     private String email;
@@ -300,31 +290,22 @@ class Member extends User {
     }
 }
 
-class Librarian {
-    private String userId;
-    private String name;
-    private String email;
-    private String phone;
+class Librarian extends User {
     private String employeeId;
     private String password;
 
     public Librarian(String userId, String name, String email, String phone, String employeeId, String password) {
-        this.userId = userId; this.name = name; this.email = email; this.phone = phone;
+        super(userId, name, email, phone, "");
         this.employeeId = employeeId; this.password = password;
     }
-
     public String getEmployeeId() { return employeeId; }
-    public String getUserId() { return userId; }
-    public String getName() { return name; }
-
     public boolean verifyLogin(String emp, String pwd) {
         return this.employeeId.equals(emp) && this.password.equals(pwd);
     }
-
     public String toFileString() {
-        return String.join("|", Arrays.asList("LIBRARIAN", userId, name, email, phone, employeeId, password));
+        return 
+            String.join("|", Arrays.asList("LIBRARIAN", getUserId(), getName(), getEmail(), getPhone(), employeeId, password));
     }
-
     public static Librarian fromParts(String[] p) {
         if (p.length < 7) return null;
         return new Librarian(p[1], p[2], p[3], p[4], p[5], p[6]);
