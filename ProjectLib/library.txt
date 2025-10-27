@@ -1,1 +1,21 @@
-BOOK|D101|Hoc Gioi|Thanh|2022|345|true
+BOOK|D101|Hoc Gioi|Thanh|2022|345|false
+BOOK|D001|Lap Trinh C++ Can Ban|Nguyen Van A|2018|256|false
+BOOK|D002|Kinh Te Vi Mo|Thay Cuong|2016|214|false
+BOOK|D003|Lap Trinh Java Nang Cao|Tran Thi B|2020|389|true
+BOOK|D004|Toan Cao Cap 1|Le Hoang C|2015|410|false
+BOOK|D005|Nhap Mon Tri Tue Nhan Tao|Pham Minh D|2023|372|true
+BOOK|D006|Phan Tich Du Lieu|Vo Thi E|2021|298|false
+BOOK|D007|Nguyen Ly He Dieu Hanh|Do Van F|2019|340|true
+BOOK|D008|Giai Tich 2|Bui Quoc G|2014|430|false
+BOOK|D009|Co So Du Lieu|Nguyen Thi H|2020|356|true
+BOOK|D010|Lap Trinh Web Co Ban|Tran Van I|2022|278|true
+BOOK|D011|Lap Trinh Python Nang Cao|Le My J|2023|415|false
+BOOK|D012|Triet Hoc Mac Lenin|Pham Bao K|2010|290|false
+BOOK|D013|Cau Truc Du Lieu Va Giai Thuat|Vo Hoang L|2019|367|true
+BOOK|D014|He Quan Tri Co So Du Lieu|Do Nhat M|2017|312|true
+BOOK|D015|Phap Luat Dai Cuong|Bui Thi N|2015|265|false
+BOOK|D016|Kinh Te Luong|Nguyen Duc O|2021|342|true
+BOOK|D017|Marketing Can Ban|Tran Bao P|2018|299|false
+BOOK|D018|Tai Chinh Doanh Nghiep|Le Khanh Q|2016|288|true
+BOOK|D019|Ky Nang Mem Trong Cong Viec|Pham Gia R|2020|192|false
+BOOK|D020|Hoc Gioi|Thanh|2022|345|false

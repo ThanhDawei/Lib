@@ -1,1 +1,22 @@
-MEMBER|M001|Huynh Tuan Thanh|ththanh062006@gmail.com|0921168779|vietnam|2006-06-03|D101
+MEMBER|M001|Huynh Tuan Thanh|ththanh062006@gmail.com|0921168779|vietnam|2006-06-03|
+MEMBER|M002|Nguyen Truong Hiep|hiepdan@gmail.com|0999999999|vietnam|2006-3-6|
+MEMBER|M003|Tran Thi Minh Chau|minhchau03@gmail.com|0912345678|vietnam|2006-09-12|
+MEMBER|M004|Le Hoang Phuc|hoangphuc.le@gmail.com|0987654321|vietnam|2005-11-25|
+MEMBER|M005|Nguyen Thi Kim Ngan|kimngan.nguyen@gmail.com|0938123456|vietnam|2007-02-14|
+MEMBER|M006|Pham Duc Anh|ducanh.pham@gmail.com|0977456123|vietnam|2005-05-30|
+MEMBER|M007|Vo Quoc Duy|quocduy.vo@gmail.com|0901234987|vietnam|2006-12-10|
+MEMBER|M008|Dang Bao Tran|tran.dangbao@gmail.com|0922334455|vietnam|2007-07-21|
+MEMBER|M009|Bui Tien Dat|tien.datbui@gmail.com|0911987654|vietnam|2006-04-19|
+MEMBER|M010|Nguyen Bao Ngoc|baongoc.nguyen@gmail.com|0933222111|vietnam|2007-10-05|
+MEMBER|M011|Do Thanh Nhan|thanhnhan.do@gmail.com|0966888999|vietnam|2006-01-27|
+MEMBER|M012|Le Thi Thu Ha|thuha.le@gmail.com|0945566778|vietnam|2005-09-03|
+MEMBER|M013|Tran Quoc Hung|quochung.tran@gmail.com|0988997766|vietnam|2006-06-18|
+MEMBER|M014|Nguyen Anh Thu|anhthu.nguyen@gmail.com|0911778899|vietnam|2007-03-23|
+MEMBER|M015|Phan Gia Bao|giabao.phan@gmail.com|0922999988|vietnam|2006-08-29|
+MEMBER|M016|Huynh Nhat Nam|nhatnam.huynh@gmail.com|0977333444|vietnam|2005-12-15|
+MEMBER|M017|Vo My Linh|mylinh.vo@gmail.com|0909090901|vietnam|2007-11-02|
+MEMBER|M018|Tran Hoang Long|long.tranhoang@gmail.com|0988111222|vietnam|2006-07-11|
+MEMBER|M019|Le Khanh Duy|khanhduy.le@gmail.com|0933777444|vietnam|2005-10-09|
+MEMBER|M020|Nguyen Thi Hong Anh|honganh.nguyen@gmail.com|0955666777|vietnam|2007-04-25|
+MEMBER|M021|Dang Huu Khang|huukhang.dang@gmail.com|0944001122|vietnam|2006-02-06|
+MEMBER|M022|Bui Phuong Thao|phuongthao.bui@gmail.com|0933123456|vietnam|2007-05-17|

@@ -33,8 +33,10 @@ abstract class Item implements IManageable {
     public void setYear(int y) { year = y; }
     public boolean isBorrowed() { return isBorrowed; }
     public void setBorrowed(boolean b) { isBorrowed = b; }
-
+    public abstract String getStatus();
+    public abstract String getKind();
     public abstract void displayInfo();
+    public abstract String toFileString();
     public abstract double calculateLateFee(int daysLate);
 }
 
@@ -47,7 +49,7 @@ class Book extends Item {
     }
 
     public int getPages() { return pages; }
-
+    public String getKind() { return "Book"; }
     @Override
     public void displayInfo() {
         String status = isBorrowed() ? "Đã mượn" : "Còn";
@@ -60,7 +62,15 @@ class Book extends Item {
         System.out.println("Trạng thái: " + status);
         System.out.println("=".repeat(50));
     }
-
+    public String getStatus()
+    {
+        if(isBorrowed())
+            {
+                String status = "Đã mượn";
+                return status;
+            }
+        return "Còn";
+    }
     @Override
     public double calculateLateFee(int daysLate) {
         return daysLate * 5000;
@@ -82,7 +92,7 @@ class Magazine extends Item {
     }
 
     public int getIssue() { return issue; }
-
+    public String getKind() { return "Magazine"; }
     @Override
     public void displayInfo() {
         String status = isBorrowed() ? "Đã mượn" : "Còn";
@@ -95,7 +105,15 @@ class Magazine extends Item {
         System.out.println("Trạng thái: " + status);
         System.out.println("=".repeat(50));
     }
-
+    public String getStatus()
+    {
+        if(isBorrowed())
+            {
+                String status = "Đã mượn";
+                return status;
+            }
+        return "Còn";
+    }
     @Override
     public double calculateLateFee(int daysLate) {
         return daysLate * 3000;
@@ -117,7 +135,7 @@ class DVD extends Item {
     }
 
     public int getDuration() { return duration; }
-
+    public String getKind() { return "DVD"; }
     @Override
     public void displayInfo() {
         String status = isBorrowed() ? "Đã mượn" : "Còn";
@@ -130,7 +148,15 @@ class DVD extends Item {
         System.out.println("Trạng thái: " + status);
         System.out.println("=".repeat(50));
     }
-
+    public String getStatus()
+    {
+        if(isBorrowed())
+            {
+                String status = "Đã mượn";
+                return status;
+            }
+        return "Còn";
+    }
     @Override
     public double calculateLateFee(int daysLate) {
         return daysLate * 10000;
@@ -152,7 +178,7 @@ class Newspaper extends Item {
     }
 
     public String getPublicationDate() { return publicationDate; }
-
+    public String getKind() { return "Newspaper"; }
     @Override
     public void displayInfo() {
         String status = isBorrowed() ? "Đã mượn" : "Còn";
@@ -165,7 +191,15 @@ class Newspaper extends Item {
         System.out.println("Trạng thái: " + status);
         System.out.println("=".repeat(50));
     }
-
+    public String getStatus()
+    {
+        if(isBorrowed())
+            {
+                String status = "Đã mượn";
+                return status;
+            }
+        return "Còn";
+    }
     @Override
     public double calculateLateFee(int daysLate) {
         return daysLate * 2000;
@@ -190,7 +224,7 @@ class EBook extends Item {
 
     public double getFileSize() { return fileSize; }
     public String getFormat() { return format; }
-
+    public String getKind() { return "EBook"; }
     @Override
     public void displayInfo() {
         String status = isBorrowed() ? "Đã mượn" : "Còn";
@@ -204,7 +238,15 @@ class EBook extends Item {
         System.out.println("Trạng thái: " + status);
         System.out.println("=".repeat(50));
     }
-
+    public String getStatus()
+    {
+        if(isBorrowed())
+            {
+                String status = "Đã mượn";
+                return status;
+            }
+        return "Còn";
+    }
     @Override
     public double calculateLateFee(int daysLate) {
         return daysLate * 3500;
@@ -324,7 +366,7 @@ class Invoice implements IManageable {
     private double totalAmount;
     private String note;
 
-    private static final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+    public static final SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
 
     public Invoice(String invoiceId, String memberId, ArrayList<String> itemIds, Date borrowDate, Date dueDate) {
         this.invoiceId = invoiceId;
@@ -449,7 +491,16 @@ class Library {
         System.out.println("\n" + "=".repeat(60));
         System.out.println("DANH SÁCH TÀI LIỆU THƯ VIỆN (Tổng: " + items.size() + ")");
         System.out.println("=".repeat(60));
-        for (Item item : items) item.displayInfo();
+        System.out.println("==============================================================================================================================================");
+          System.out.printf("|%-13s|%-14s|%-30s|%-19s|%-9s|%-19s|%-10s|\n",
+                "Mã tài liệu", "Loại tài liệu", "Tên tài liệu", "Tác giả", "Năm", "Ngày phát hành", "Trạng thái");
+        System.out.println("-------------------------------------------------------------------------------------------------------");
+
+        // In từng dòng dữ liệu
+        for (Item item:items) {
+            System.out.printf("|%-13s|%-14s|%-30s|%-19s|%-9s|%-19s|%-10s|\n",
+                    item.getItemId(), item.getKind(), item.getTitle(), item.getAuthor(), item.getYear(), item.getClass(), item.getStatus());
+        }
     }
 
     public static boolean borrowItem(String itemId) {
@@ -467,7 +518,6 @@ class Library {
         System.out.println("✗ Không tìm thấy tài liệu ID: " + itemId);
         return false;
     }
-
     public static boolean returnItem(String itemId, int daysLate) {
         Item item = findItem(itemId);
         if (item != null) {
@@ -582,7 +632,6 @@ public class LibraryManagement {
         loadMembers();
         loadLibrarians();
         loadInvoices();
-
         // if no librarian exists, create default
         if (librarians.isEmpty()) {
             Librarian def = new Librarian("U000", "Admin", "admin@lib", "000", "LIB001", "12345");
@@ -626,6 +675,58 @@ public class LibraryManagement {
             System.out.print("\nNhập lựa chọn: ");
             String choice = scanner.nextLine().trim();
             switch (choice) {
+                case "1":
+                    manageItemMenu();
+                    pause();
+                    break;
+                case "2":
+                    manageMembersMenu();
+                    break;
+                case "3":
+                    manageInvoicesMenu();
+                    break;
+                case "4":
+                    clearScreen();
+                    saveAll();
+                    System.out.println("\n👋 Cảm ơn bạn đã sử dụng hệ thống!");
+                    scanner.close();
+                    return;
+                default:
+                    System.out.println("✗ Lựa chọn không hợp lệ!");
+                    pause();
+            }
+        }
+    }
+    /* ========== Menus & helper functions ========== */
+    public static void displayMenu() {
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("   HỆ THỐNG QUẢN LÝ THƯ VIỆN");
+        System.out.println("=".repeat(60));
+        System.out.println("1. Quản lý tài liệu (Items)");
+        System.out.println("2. Quản lý thành viên (Users/Members)");
+        System.out.println("3. Quản lý Hóa đơn (Invoices)");
+        System.out.println("4. Thoát");
+        System.out.println("=".repeat(60));
+    }
+    public static void manageItemMenu()
+    {
+        clearScreen();
+        while (true) { 
+        System.out.println("\n" + "=".repeat(60));
+        System.out.println("   HỆ THỐNG QUẢN LÝ TÀI LIỆU");
+        System.out.println("=".repeat(60));
+        System.out.println("1. Thêm tài liệu mới");
+        System.out.println("2. Xóa tài liệu");
+        System.out.println("3. Tìm kiếm tài liệu");
+        System.out.println("4. Hiển thị tất cả tài liệu");
+        System.out.println("5. Mượn tài liệu");
+        System.out.println("6. Trả tài liệu");
+        System.out.println("7. Lưu vào file");
+        System.out.println("8. Đọc từ file");
+        System.out.println("9. Thoát");
+        System.out.println("=".repeat(60));
+        String c = scanner.nextLine();
+        switch (c) {
                 case "1":
                     addItemMenu();
                     pause();
@@ -712,43 +813,13 @@ public class LibraryManagement {
                     pause();
                     break;
                 case "9":
-                    manageMembersMenu();
-                    break;
-                case "10":
-                    manageInvoicesMenu();
-                    break;
-                case "0":
-                    clearScreen();
-                    saveAll();
-                    System.out.println("\n👋 Cảm ơn bạn đã sử dụng hệ thống!");
-                    scanner.close();
                     return;
                 default:
-                    System.out.println("✗ Lựa chọn không hợp lệ!");
+                    System.out.print("Lựa chọn không hợp lệ");
                     pause();
-            }
         }
     }
-
-    /* ========== Menus & helper functions ========== */
-    public static void displayMenu() {
-        System.out.println("\n" + "=".repeat(60));
-        System.out.println("   HỆ THỐNG QUẢN LÝ THƯ VIỆN");
-        System.out.println("=".repeat(60));
-        System.out.println("1. Thêm tài liệu mới");
-        System.out.println("2. Xóa tài liệu");
-        System.out.println("3. Tìm kiếm tài liệu");
-        System.out.println("4. Hiển thị tất cả tài liệu");
-        System.out.println("5. Mượn tài liệu");
-        System.out.println("6. Trả tài liệu");
-        System.out.println("7. Lưu vào file");
-        System.out.println("8. Đọc từ file");
-        System.out.println("9. Quản lý thành viên (Users/Members)");
-        System.out.println("10. Quản lý Hóa đơn (Invoices)");
-        System.out.println("0. Thoát");
-        System.out.println("=".repeat(60));
     }
-
     public static void addItemMenu() {
         clearScreen();
         System.out.println("\n--- THÊM TÀI LIỆU MỚI ---");
@@ -851,9 +922,9 @@ public class LibraryManagement {
             System.out.print("Chọn: ");
             String c = scanner.nextLine();
             switch (c) {
-                case "1": addMember(); break;
-                case "2": deleteMember(); break;
-                case "3": findMember(); break;
+                case "1": addMember(); pause(); break;
+                case "2": deleteMember(); pause(); break;
+                case "3": findMember(); pause(); break;
                 case "4": listAllMembers(); pause(); break;
                 case "5": return;
                 default: System.out.println("Không hợp lệ."); pause();
@@ -891,7 +962,15 @@ public class LibraryManagement {
 
     private static void listAllMembers() {
         if (members.isEmpty()) { System.out.println("Chưa có thành viên."); return; }
-        for (Member m : members.values()) m.displayInfo();
+         System.out.println("==============================================================================================================================================");
+          System.out.printf("|%-15s|%-21s|%-33s|%-19s|%-15s|%-19s|%-10s|\n",
+                "Mã người dùng", "Tên người dùng", "Email", "Số điện thoại", "Địa chỉ", "Ngày đăng ký"," Số tài liệu mượn");
+        System.out.println("-------------------------------------------------------------------------------------------------------");
+        for (Member m : members.values())
+        {
+            System.out.printf("|%-15s|%-21s|%-33s|%-19s|%-15s|%-19s|%-10d|\n",
+                    m.getUserId(), m.getName(), m.getEmail(), m.getPhone(), m.getAddress(), m.getMembershipDate(), m.getBorrowedItemIds().size());
+        }
     }
 
     /* ========== INVOICE management ========== */
@@ -919,7 +998,22 @@ public class LibraryManagement {
 
     private static void listAllInvoices() {
         if (invoices.isEmpty()) { System.out.println("Chưa có hóa đơn."); return; }
-        for (Invoice inv : invoices.values()) inv.displayInfo();
+         System.out.println("DANH SÁCH HÓA ĐƠN THƯ VIỆN (Tổng: " + invoices.size() + ")");
+        System.out.println("=".repeat(60));
+        System.out.println("==============================================================================================================================================");
+          System.out.printf("|%-13s|%-14s|%-30s|%-19s|%-9s|%-19s|%-10s|%-10s|\n",
+                "Mã hóa đơn", "Mã người dùng", "Mã sách", " Ngày mượn", "Hạn mượn", "Ngày trả", "Số ngày trễ hạn", "Tổng phí");
+        System.out.println("-------------------------------------------------------------------------------------------------------");
+
+        for (Invoice inv : invoices.values())
+        {
+            System.out.printf("|%-13s|%-14s|%-30s|%-19s|%-9s|%-19s|%-10.0f|%-10.0f|\n",
+                    inv.getInvoiceId(), inv.getMemberId(), String.join(",", inv.getItemIds()),
+                    (inv.getBorrowDate()==null ? "null" : Invoice.sdf.format(inv.getBorrowDate())),
+                    (inv.getDueDate()==null ? "null" : Invoice.sdf.format(inv.getDueDate())),
+                    (inv.getReturnDate()==null ? "Chưa trả" : Invoice.sdf.format(inv.getReturnDate())),
+                    inv.getLateFee(), inv.getTotalAmount());
+        }
     }
 
     private static void viewInvoiceById() {
